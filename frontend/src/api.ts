@@ -3,13 +3,15 @@ import type { Signal, Stats } from './types'
 export const fmt = (val: number) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(val)
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 const authenticatedFetch = async (url: string, options: RequestInit = {}): Promise<Response> => {
   const token = localStorage.getItem('osm_session_token');
   const headers = {
     ...options.headers,
     ...(token ? { 'Authorization': `Bearer ${token}` } : {})
   };
-  const response = await fetch(url, { ...options, headers });
+  const response = await fetch(`${API_BASE}${url}`, { ...options, headers });
   if (response.status === 401) {
     localStorage.removeItem('osm_session_token');
     localStorage.removeItem('osm_user_email');

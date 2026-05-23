@@ -57,8 +57,9 @@ export default function AccessView({ onNavigate, targetCountry }: Props) {
     setLoading(true)
     const endpoint = isLogin ? '/api/auth/login' : '/api/auth/signup'
     
+    const API_BASE = import.meta.env.VITE_API_URL || '';
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -92,8 +93,9 @@ export default function AccessView({ onNavigate, targetCountry }: Props) {
 
     setLoading(true)
     
+    const API_BASE = import.meta.env.VITE_API_URL || '';
     try {
-      const response = await fetch('/api/auth/verify-otp', {
+      const response = await fetch(`${API_BASE}/api/auth/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otpCode })
