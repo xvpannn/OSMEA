@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "http://185-128-227-130.raznar-ip.my.id:10061/api/$1"
+    }
+  ]
+}
