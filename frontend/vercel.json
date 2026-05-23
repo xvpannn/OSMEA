@@ -1,8 +1,12 @@
 {
   "rewrites": [
     {
+      "source": "/api/proxy",
+      "destination": "/api/proxy"
+    },
+    {
       "source": "/api/:path*",
-      "destination": "http://185-128-227-130.raznar-ip.my.id:10061/api/:path*"
+      "destination": "/api/proxy"
     },
     {
       "source": "/(.*)",
