@@ -1,0 +1,2 @@
+/api/*  http://185-128-227-130.raznar-ip.my.id:10061/api/:splat  200
+/*      /index.html  200
